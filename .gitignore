@@ -1,0 +1,47 @@
+# Virtual environments
+venv/
+env/
+.env/
+.venv/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Configuration files
+config.ini
+local_config.py
+
+# Screenshots and images
+*.png
+*.jpg
+*.jpeg
+*.bmp
+
+# Temporary files
+*.tmp
+temp/

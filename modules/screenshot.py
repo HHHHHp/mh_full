@@ -7,15 +7,21 @@ import config
 
 
 class Screenshot:
+
     def __init__(self):
         self.screenshots_dir = config.SCREENSHOTS_DIR
         self.game_region = config.GAME_REGION
 
+    def save_picture(self, img, filename):
+        filepath = self.screenshots_dir / filename
+        img.save(filepath)
+
     def capture(self, region=None, save=True, filename=None):
         if region is None:
             region = self.game_region
-
-        img = ImageGrab.grab(bbox=region)
+            img = ImageGrab.grab()
+        else: 
+            img = ImageGrab.grab(bbox=region)
 
         if save:
             if filename is None:

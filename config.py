@@ -11,7 +11,9 @@ TEMPLATES_DIR.mkdir(exist_ok=True)
 MAPS_DIR.mkdir(exist_ok=True)
 LOGS_DIR.mkdir(exist_ok=True)
 
-GAME_REGION = (0, 0, 1920, 1080)
+GAME_REGION = (0, 0, 2066, 1658)
+LOGO_PIC = "logo.png"
+MOUSE_PIC = "mouse.png"
 
 HOTKEYS = {
     "toggle_inventory": "alt+e",

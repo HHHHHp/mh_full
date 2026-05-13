@@ -2,6 +2,9 @@ import time
 import pyautogui
 
 import config
+from .recognition import Recognition
+from .screenshot import Screenshot
+    
 
 
 class Operations:
@@ -9,6 +12,8 @@ class Operations:
         self.click_interval = config.CLICK_INTERVAL
         self.move_interval = config.MOVE_INTERVAL
         self.game_region = config.GAME_REGION
+        self.screenshot = Screenshot()
+        self.recognition = Recognition(self.screenshot)
 
     def click(self, x, y, button="left", clicks=1, duration=0.1):
         pyautogui.click(x=x, y=y, button=button, clicks=clicks, duration=duration)
@@ -19,6 +24,60 @@ class Operations:
 
     def right_click(self, x, y):
         self.click(x, y, button="right")
+
+    def move_rel(self, x, y, duration=None):
+        pyautogui.moveRel(x, y, duration=duration)
+
+    def move_mouse_to(self, target_x, target_y, duration=0.2):
+        cnt = 1
+        while True:
+            mouse_pos = self.recognition.get_mouse_pos()
+            x, y = mouse_pos.get("x"), mouse_pos.get("y")
+           
+            # 鼠标中心点坐标
+            # mouse_x = x - 18
+            # mouse_y = y - 18
+            mouse_x = x
+            mouse_y = y
+
+            rel_distance = (mouse_x - target_x) ** 2 + (mouse_y - target_y) ** 2
+            threshold = 5
+            if rel_distance > 500:
+                print("鼠标需移动距离：{} 鼠标坐标:{}, {}".format(rel_distance, mouse_x, mouse_y))
+
+            # if rel_distance > 1000 ** 2 + 800 ** 2:
+            #     print("鼠标移动距离超过阈值")
+            #     continue
+
+            print("rel_distance:", rel_distance)
+            if rel_distance <= threshold:
+                break
+
+            # if mouse_x == 10000 or mouse_y == 10000:
+            #     return False
+
+            rel_x = target_x - mouse_x
+            rel_y = target_y - mouse_y
+
+            if abs(rel_x) > 500:
+                rel_x = rel_x / 2
+                print("鼠标移动x轴减半")
+            if abs(rel_y) > 300:
+                rel_y = rel_y / 2
+                print("鼠标移动y轴减半")
+
+
+            need_slow = (target_x < 100 and rel_x * -1 > 100) \
+                        or (target_x > 930 and rel_x > 100) \
+                        or (target_y < 180 and rel_y * -1 > 50) \
+                        or (target_y > 700 and rel_y > 50)
+            if need_slow:
+                print("需要降低移动速度")
+                duration = 0.8
+
+            # 移动到模板位置
+            self.move_rel(rel_x, rel_y, duration=duration)
+            cnt += 1
 
     def move_to(self, x, y, duration=0.2):
         pyautogui.moveTo(x=x, y=y, duration=duration)

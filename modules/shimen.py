@@ -19,7 +19,7 @@ class ShimenTask:
     TASK_TYPES_NEED_BUY = [TASK_TYPE_ZHAO_YAOCAI, TASK_TYPE_ZHAO_PENGREN]
     TASK_TYPES_NEED_FIGHT = [TASK_TYPE_ZHIYUAN, TASK_TYPE_SHIWEI, TASK_TYPE_SHOUYAO]
 
-    def __init__(self, screenshot, recognition, operations, pathfinding):
+    def __init__(self, screenshot, recognition: Recognition, operations, pathfinding):
         self.screenshot = screenshot
         self.recognition = recognition
         self.operations = operations
@@ -28,7 +28,7 @@ class ShimenTask:
 
     def run(self):
         completed = 0
-
+        
         while completed < self.max_tasks:
             if not self.accept_task():
                 break
@@ -61,6 +61,19 @@ class ShimenTask:
         return completed
 
     def accept_task(self):
+
+        # 先屏幕截圖
+        game_window = self.recognition.get_game_window_pic()
+
+        # 识别下鼠标的位置
+        self.operations.move_mouse_to(444, 333)
+
+
+
+        self.operations.move_and_click(*mouse_pos)
+        time.sleep(1)
+
+        # 按F1打開任務面板
         self.operations.press_key("f1")
         time.sleep(2)
 
